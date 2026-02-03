@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Cálculo Integral - Master Final</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400&family=Courier+Prime:wght@400;700&family=Dancing+Script:wght@700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@300;400;500;700;900&family=Russo+One&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* =========================================
+           ESTILOS GLOBALES
+           ========================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            background-color: #020205; /* Negro profundo */
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory; /* Scroll magnético */
+        }
+
+        /* CLASE MAESTRA DE SECCIÓN (PANTALLA COMPLETA) */
+        section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            scroll-snap-align: start; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* NAVEGACIÓN SUPERIOR */
+        .nav-top {
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            display: flex;
+            gap: 30px;
+            z-index: 100;
+        }
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-family: 'Russo One', sans-serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+        /* Hover con VERDE NEÓN */
+        .nav-link:hover { color: #00ff99; border-bottom-color: #00ff99; text-shadow: 0 0 10px #00ff99; }
+
+        /* =========================================
+           1. PORTADA
+           ========================================= */
+        #portada {
+            /* Gradiente Azul a Morado */
+            background: radial-gradient(circle at center, #001eff 0%, #000 90%);
+        }
+        .titulo-portada {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+            font-size: 100px;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 5px;
+            margin-bottom: 50px;
+            color: transparent;
+            -webkit-text-stroke: 2px #fff;
+            filter: drop-shadow(0 0 10px #0051ff);
+        }
+        .btn-empezar {
+            padding: 15px 60px;
+            /* Botón Rojo a Morado */
+            background: linear-gradient(90deg, #ff0033, #7a00ff);
+            border-radius: 50px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold;
+            font-size: 18px;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(255, 0, 51, 0.6);
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .btn-empezar:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(122, 0, 255, 0.8); }
+        .icono-ajustes {
+            position: absolute; bottom: 40px; left: 40px; color: #00ff99;
+            font-size: 40px; opacity: 0.8; animation: spin 10s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* =========================================
+           2. TEMARIO
+           ========================================= */
+        #seccion-temario-gris {
+            background: linear-gradient(90deg, #0d0d0d 0%, #1f1f1f 100%);
+            padding: 50px;
+            font-family: 'Oswald', sans-serif;
+        }
+        .contenedor-temario-gris {
+            display: flex; width: 100%; max-width: 1400px;
+            justify-content: space-between; align-items: flex-start;
+        }
+        .columna-unidad {
+            flex: 1; padding: 0 40px; display: flex; flex-direction: column; align-items: center;
+        }
+        .capsula-unidad {
+            display: inline-block; border: 2px solid #0051ff; border-radius: 50px;
+            padding: 10px 60px; color: #fff; font-size: 1.8rem;
+            text-transform: uppercase; margin-bottom: 50px;
+            background: rgba(0, 81, 255, 0.1); 
+            box-shadow: 0 0 15px #0051ff;
+        }
+        .lista-glitch { list-style: none; text-align: left; width: 100%; }
+        .item-glitch { margin-bottom: 30px; }
+        .texto-glitch {
+            font-family: 'Oswald', sans-serif; font-size: 1.8rem; font-weight: 700;
+            text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 2px;
+            /* Texto Morado con sombra Verde */
+            color: #b266ff; text-shadow: -3px 2px 0px #00ff99; letter-spacing: 1px;
+            transition: transform 0.2s; cursor: pointer; display: inline-block;
+        }
+        .texto-glitch:hover { transform: scale(1.05); text-shadow: -5px 4px 0px #ff0033; color: #fff; }
+        .divisor-punteado-blanco {
+            width: 0px; border-left: 2px dashed #ff0033; height: 600px; opacity: 0.5; margin: 0 20px;
+        }
+
+        /* =========================================
+           3. INTRODUCCIÓN (VIDEO 1)
+           ========================================= */
+        #introduccion { background-color: #000; padding: 60px 8%; }
+        .contenedor-intro { display: flex; width: 100%; max-width: 1400px; align-items: center; gap: 80px; }
+        .col-texto { flex: 1; }
+        .col-video { flex: 1; display: flex; flex-direction: column; align-items: center; }
+        .titulo-serif {
+            font-family: 'Playfair Display', serif; font-size: 5rem; font-style: italic;
+            font-weight: 400; margin-bottom: 30px; line-height: 1.0; color: #e0e0e0;
+        }
+        .parrafo { font-family: 'Poppins', sans-serif; font-size: 1.1rem; line-height: 1.6; color: #ccc; text-align: justify; margin-bottom: 40px; }
+        .caja-dato { margin-top: 20px; border-left: 4px solid #ff0033; padding-left: 20px; }
+        .titulo-dato {
+            font-family: 'Playfair Display', serif; font-size: 1.8rem; text-transform: uppercase;
+            letter-spacing: 2px; margin-bottom: 15px; display: flex; align-items: center; gap: 15px;
+            color: #00ff99;
+        }
+        .icono-bombilla { color: #ff0033; font-size: 1.8rem; }
+        .marco-gradiente {
+            padding: 6px; 
+            /* Marco Multicolor */
+            background: linear-gradient(45deg, #0051ff, #ff0033, #00ff99, #7a00ff);
+            border-radius: 20px; box-shadow: 0 0 30px rgba(0, 81, 255, 0.4); width: 100%;
+        }
+        .video-container {
+            width: 100%; height: 350px; background-color: #000;
+            border-radius: 15px; overflow: hidden; display: flex; justify-content: center; align-items: center; position: relative;
+        }
+        .icono-mano {
+            font-size: 50px; color: #0051ff; margin-top: 30px; transform: rotate(-30deg);
+            opacity: 0.8; animation: click 2s infinite;
+        }
+        @keyframes click {
+            0%, 100% { transform: scale(1) rotate(-30deg); }
+            50% { transform: scale(0.9) rotate(-20deg); }
+        }
+
+        /* =========================================
+           4. PROPIEDADES
+           ========================================= */
+        #propiedades { 
+            /* Fondo Morado Oscuro */
+            background: linear-gradient(135deg, #180026 0%, #360057 100%); 
+            padding: 40px 5%; 
+        }
+        .titulo-cursiva {
+            position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+            font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #ff0033; z-index: 10;
+        }
+        .contenedor-propiedades { display: flex; justify-content: space-between; width: 100%; max-width: 1400px; margin-top: 40px; }
+        .col-prop { flex: 1; padding: 20px; }
+        .col-prop-izq { text-align: right; padding-right: 40px; }
+        .col-prop-der { text-align: right; padding-left: 40px; text-align: center; }
+        .divisor-punteado { width: 0px; border-left: 2px dashed #00ff99; opacity: 0.5; margin-top: 60px; }
+        .titulo-bloque {
+            font-family: 'Russo One', sans-serif; font-size: 2rem; color: #00ff99; 
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px #0051ff; 
+            margin-bottom: 15px; margin-top: 30px; text-align: left;
+        }
+        .texto-desc { font-size: 0.95rem; line-height: 1.4; margin-bottom: 15px; color: #e0e0e0; }
+        .formula { font-size: 1.1rem; margin: 10px 0; font-weight: 300; color: #9daaff; }
+        .col-prop-izq .titulo-bloque { text-align: left; }
+        .col-prop-izq .texto-desc { text-align: center; }
+        .col-prop-izq .formula { text-align: center; }
+
+        /* =========================================
+           5. INTEGRALES INDEFINIDAS (VIDEO 2)
+           ========================================= */
+        #seccion-indefinidas { background-color: #000000; padding: 60px 8%; }
+        .titulo-condensado {
+            font-family: 'Bodoni Moda', serif; font-size: 5.5rem; font-weight: 900;
+            font-style: italic; text-transform: uppercase; line-height: 0.9;
+            margin-bottom: 30px; text-align: left; letter-spacing: -2px;
+            color: #fff;
+        }
+        .marco-gradiente-tricolor {
+            padding: 10px; 
+            /* Tricolor: Rojo, Verde, Azul */
+            background: linear-gradient(90deg, #ff0033 0%, #00ff99 50%, #0051ff 100%);
+            border-radius: 30px; box-shadow: 0 0 40px rgba(0, 255, 153, 0.3); width: 100%;
+        }
+        .icono-mano-pulsar {
+            font-size: 60px; color: #ff0033; margin-top: 40px; transform: rotate(-20deg);
+            opacity: 1; animation: pulsar 1.5s infinite;
+        }
+        @keyframes pulsar {
+            0% { transform: scale(1) rotate(-20deg); }
+            50% { transform: scale(0.9) rotate(-20deg); }
+            100% { transform: scale(1) rotate(-20deg); }
+        }
+
+        /* =========================================
+           6. EJEMPLOS BÁSICOS
+           ========================================= */
+        #seccion-ejemplos-basicos {
+            /* Fondo Azul Marino */
+            background: linear-gradient(135deg, #000836 0%, #00165e 100%);
+            padding: 60px 5%;
+        }
+        .titulo-cursiva-ejemplos {
+            position: absolute; top: 50px; left: 50%; transform: translateX(-50%);
+            font-family: 'Dancing Script', cursive; font-size: 4rem; color: #7a00ff; z-index: 10;
+        }
+        .contenedor-columnas-ejemplos { display: flex; justify-content: space-between; margin-top: 60px; width: 100%; max-width: 1400px; }
+        .columna-ej { flex: 1; padding: 20px; }
+        .col-izq { text-align: right; padding-right: 40px; }
+        .col-der { text-align: center; padding-left: 40px; }
+        .divisor-punteado-ejemplos { width: 0px; border-left: 2px dashed #ff0033; opacity: 0.5; margin-top: 40px; }
+        .titulo-bloque-azul {
+            font-family: 'Russo One', sans-serif; font-size: 1.8rem; color: #0051ff; 
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px #00ff99; 
+            margin-bottom: 20px; margin-top: 30px; line-height: 1.2;
+        }
+        .col-izq .titulo-bloque-azul { text-align: left; }
+        .col-der .titulo-bloque-azul { text-align: center; margin-top: 60px; }
+        .texto-normal { font-size: 1rem; line-height: 1.5; margin-bottom: 10px; color: #e0e0e0; }
+        .formula-bloque { margin: 15px 0; font-size: 1.2rem; color: #ff9191; }
+
+        /* =========================================
+           7. SUSTITUCIÓN - TEORÍA (VIDEO 3)
+           ========================================= */
+        #seccion-sustitucion { background-color: #000000; padding: 40px 5%; }
+        
+        .barra-superior-sust {
+            position: absolute; top: 40px; left: 50px; right: 50px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo-area { display: flex; align-items: center; gap: 10px; font-family: 'Russo One', sans-serif; font-size: 1.2rem; text-transform: uppercase; color: #7a00ff; }
+
+        .contenedor-contenido-sust { display: flex; margin-top: 100px; gap: 60px; align-items: flex-start; }
+        .col-izq-sust { flex: 1; }
+        .col-der-sust { flex: 1; display: flex; flex-direction: column; gap: 40px; }
+
+        .titulo-elegante {
+            font-family: 'Bodoni Moda', serif; font-size: 3.5rem; font-weight: 400; text-transform: uppercase;
+            line-height: 1.1; margin-bottom: 30px; letter-spacing: -1px; color: #fff;
+        }
+        .titulo-elegante span { font-style: italic; color: #ff0033; }
+
+        .texto-parrafo-sust { font-size: 1rem; line-height: 1.6; text-align: justify; margin-bottom: 30px; color: #e0e0e0; }
+
+        .lista-pasos { list-style: none; counter-reset: paso; }
+        .lista-pasos li { margin-bottom: 15px; position: relative; padding-left: 20px; font-size: 1rem; color: #ccc; }
+        .lista-pasos li::before { content: counter(paso) ". "; counter-increment: paso; font-weight: bold; position: absolute; left: 0; color: #00ff99; }
+
+        .titulo-dato-sust {
+            font-family: 'Bodoni Moda', serif; font-size: 2.2rem; text-transform: uppercase; font-weight: 400;
+            margin-bottom: 15px; display: flex; align-items: center; gap: 15px; line-height: 1; color: #0051ff;
+        }
+
+        /* =========================================
+           8. EJEMPLOS SUSTITUCIÓN
+           ========================================= */
+        #seccion-ejemplos-sustitucion {
+            /* Fondo Rojo Oscuro */
+            background: linear-gradient(135deg, #330000 0%, #590000 100%);
+            padding: 60px 5%;
+        }
+        .titulo-ejemplo {
+            font-family: 'Russo One', sans-serif; font-size: 2rem; color: #00ff99; 
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px #0051ff; 
+            margin-bottom: 20px;
+        }
+        .texto-explicativo {
+            font-size: 0.95rem; line-height: 1.5; margin-bottom: 20px; color: #e0e0e0; max-width: 90%;
+        }
+        .paso-texto { margin-bottom: 15px; font-size: 1rem; }
+        .formula-grande { font-size: 1.3rem; margin: 15px 0; color: #ff99cc; }
+        .formula-paso { font-size: 1.1rem; margin: 5px 0; }
+        .divisor-central { width: 0px; border-left: 2px dashed #fff; opacity: 0.5; margin-top: 40px; }
+
+        /* =========================================
+           9. INTEGRALES POR PARTES (VIDEO 4)
+           ========================================= */
+        #seccion-partes { background-color: #000000; padding: 40px 5%; }
+        .barra-superior-partes { position: absolute; top: 40px; left: 50px; right: 50px; display: flex; justify-content: space-between; align-items: center; }
+        .contenedor-contenido-partes { display: flex; margin-top: 100px; gap: 60px; align-items: flex-start; }
+        .col-izq-partes { flex: 1; display: flex; flex-direction: column; gap: 30px; }
+        .col-der-partes { flex: 1; display: flex; flex-direction: column; gap: 30px; }
+        .caja-titulo-gris { 
+            background-color: #121212; padding: 40px; border-radius: 30px; 
+            box-shadow: 0 10px 30px rgba(122, 0, 255, 0.2); 
+            border: 1px solid #333;
+        }
+        .titulo-partes { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 3.5rem; text-transform: uppercase; line-height: 1.0; margin: 0; color: #ffffff; }
+        .texto-parrafo-partes { font-size: 1rem; line-height: 1.6; text-align: justify; color: #e0e0e0; padding: 0 10px; }
+        .marco-video-partes { padding: 5px; background: linear-gradient(90deg, #7a00ff 0%, #ff0033 100%); border-radius: 20px; box-shadow: 0 0 30px rgba(122, 0, 255, 0.4); }
+        .video-wrapper-partes { background-color: #fff; border-radius: 15px; height: 300px; overflow: hidden; position: relative; display: flex; justify-content: center; align-items: center; }
+        .titulo-dato-partes { font-family: 'Bodoni Moda', serif; font-size: 2.5rem; text-transform: uppercase; font-weight: 400; margin-bottom: 10px; display: flex; align-items: center; gap: 15px; line-height: 1; color: #00ff99; }
+        .texto-dato-partes { font-size: 0.95rem; line-height: 1.5; text-align: justify; color: #ccc; }
+
+        /* =========================================
+           10. EJEMPLOS POR PARTES (NUEVA SECCIÓN)
+           ========================================= */
+        #seccion-ejemplos-partes {
+            /* Fondo Verde Oscuro a Azul */
+            background: linear-gradient(135deg, #002e1a 0%, #001a4d 100%);
+            padding: 60px 5%;
+        }
+
+        /* =========================================
+           11. INTEGRALES DEFINIDAS (VIDEO 5)
+           ========================================= */
+        #seccion-definidas {
+            background-color: #000000;
+            padding: 40px 5%;
+        }
+
+        /* Barra Superior Específica */
+        .barra-superior-def {
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Contenedor Principal Definidas */
+        .contenedor-contenido-def {
+            display: flex;
+            margin-top: 100px;
+            gap: 50px;
+            width: 100%;
+            max-width: 1400px;
+            align-items: stretch;
+        }
+
+        /* Columnas Renombradas */
+        .col-izq-def { flex: 1; display: flex; flex-direction: column; gap: 40px; }
+        .col-der-def { flex: 1; display: flex; flex-direction: column; gap: 30px; }
+
+        /* Caja Título */
+        .caja-titulo-definidas {
+            background: linear-gradient(145deg, #1a1a1a 0%, #000 100%);
+            padding: 30px 40px;
+            border-radius: 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #333;
+        }
+        .titulo-grande {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+            font-size: 4rem;
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin: 0;
+            color: white;
+        }
+        .asterisco {
+            font-family: 'Poppins', sans-serif;
+            font-size: 6rem;
+            color: #0051ff; /* Azul */
+            margin-left: 20px;
+            line-height: 0;
+            margin-top: -20px;
+        }
+
+        /* Caja de Texto con Borde */
+        .caja-texto-borde {
+            border: 2px solid #ff0033; /* Rojo */
+            border-radius: 30px;
+            padding: 40px;
+            background-color: transparent;
+            box-shadow: 0 0 15px rgba(255, 0, 51, 0.1);
+        }
+        .texto-definicion {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: center;
+            margin: 0;
+        }
+        .formula-eje {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            color: #00ff99;
+        }
+
+        /* Video con Marco Degradado Definidas */
+        .marco-video-gradiente {
+            padding: 6px;
+            background: linear-gradient(90deg, #0051ff 0%, #7a00ff 50%, #ff0033 100%);
+            border-radius: 30px;
+            box-shadow: 0 0 20px rgba(122, 0, 255, 0.5);
+        }
+        .video-wrapper-def {
+            background-color: #fff;
+            border-radius: 24px;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Caja Dato Curioso Definidas */
+        .caja-dato-curioso {
+            border: 2px solid #7a00ff; /* Morado */
+            border-radius: 30px;
+            padding: 30px;
+            position: relative;
+        }
+        .header-dato {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .titulo-serif-dato {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            font-weight: 400;
+            line-height: 1;
+            margin: 0;
+            color: #fff;
+        }
+        .bombilla { color: #00ff99; font-size: 2rem; }
+        .texto-dato { font-size: 0.95rem; line-height: 1.5; text-align: justify; }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 1000px) {
+            .titulo-portada { font-size: 50px; }
+            .contenedor-temario-gris, .contenedor-intro, .contenedor-propiedades, .contenedor-columnas-ejemplos, .contenedor-contenido-sust, .contenedor-columnas, .contenedor-contenido-partes, .contenedor-contenido-def { flex-direction: column; }
+            .divisor-punteado-blanco, .divisor-punteado, .divisor-punteado-ejemplos, .divisor-central { display: none; }
+            section { height: auto; min-height: 100vh; padding: 100px 5%; }
+            .nav-top, .barra-superior-def { position: relative; top: 0; right: 0; left: 0; justify-content: center; margin-bottom: 30px; flex-direction: column; gap: 20px; }
+            .titulo-serif, .titulo-condensado, .titulo-elegante, .titulo-partes, .titulo-grande { font-size: 3.5rem; text-align: center; }
+            .col-prop-izq, .col-prop-der, .col-izq, .col-der, .columna, .col-izq-partes, .col-der-partes, .col-izq-def, .col-der-def { text-align: center; padding: 0; }
+            .titulo-cursiva, .titulo-cursiva-ejemplos { position: relative; top: 0; left: 0; transform: none; text-align: center; margin-bottom: 30px; }
+            .col-izq .titulo-bloque-azul { text-align: center; }
+            .barra-superior-sust, .barra-superior-partes { position: relative; top: 0; left: 0; right: 0; flex-direction: column; gap: 20px; margin-bottom: 40px; }
+            .caja-titulo-gris, .caja-titulo-definidas { padding: 30px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="portada">
+        <h1 class="titulo-portada">PORTAFOLIO<br>CALCULO<br>INTEGRAL</h1>
+        <a href="#seccion-temario-gris" class="btn-empezar">Empezar</a>
+        <div class="icono-ajustes"><i class="fas fa-cog"></i></div>
+    </section>
+
+    <section id="seccion-temario-gris">
+        <div class="nav-top">
+            <a href="#portada" class="nav-link">INICIO</a>
+            <a href="#introduccion" class="nav-link">UNIDADES</a>
+        </div>
+        <div class="contenedor-temario-gris">
+            <div class="columna-unidad">
+                <div class="capsula-unidad">UNIDAD 1</div>
+                <ul class="lista-glitch">
+                    <li class="item-glitch"><a href="#propiedades" class="texto-glitch">1.- PROPIEDADES DE LAS INTEGRALES</a></li>
+                    <li class="item-glitch"><a href="#seccion-indefinidas" class="texto-glitch">2.- INTEGRALES INDEFINIDAS</a></li>
+                    <li class="item-glitch"><a href="#seccion-ejemplos-basicos" class="texto-glitch">3.- INTEGRALES POR SUSTITUCIÓN</a></li>
+                    <li class="item-glitch"><a href="#seccion-sustitucion" class="texto-glitch">4.- INTEGRALES POR PARTES</a></li>
+                    <li class="item-glitch"><a href="#seccion-definidas" class="texto-glitch">5.- INTEGRALES DEFINIDAS</a></li>
+                    <li class="item-glitch"><a href="#" class="texto-glitch">6.- INTEGRALES DE FUNCIONES TRIGONOMÉTRICAS</a></li>
+                    <li class="item-glitch"><a href="#" class="texto-glitch">7.- INTEGRALES POR SUSTITUCIÓN TRIGONOMÉTRICA</a></li>
+                </ul>
+            </div>
+            <div class="divisor-punteado-blanco"></div>
+            <div class="columna-unidad">
+                <div class="capsula-unidad">UNIDAD 2</div>
+                <ul class="lista-glitch">
+                    <li class="item-glitch"><a href="#" class="texto-glitch">1.- INTEGRACIÓN POR FRACCIONES PARCIALES</a></li>
+                    <li class="item-glitch"><a href="#" class="texto-glitch">2.- ÁREA BAJO LA CURVA</a></li>
+                    <li class="item-glitch"><a href="#" class="texto-glitch">3.- VOLUMEN DE SÓLIDOS DE REVOLUCIÓN</a></li>
+                    <li class="item-glitch"><a href="#" class="texto-glitch">4.- LONGITUD DE ARCO</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="introduccion">
+        <div class="nav-top">
+            <a href="#portada" class="nav-link">INICIO</a>
+            <a href="#propiedades" class="nav-link">NEXT</a> 
+        </div>
+        <div class="contenedor-intro">
+            <div class="col-texto">
+                <h2 class="titulo-serif">Calculo Integral</h2>
+                <p class="parrafo">El Cálculo Integral es un método que permite hallar la relación entre magnitudes que cambian según ciertas reglas. Los contenidos de la primera parte de este material contienen los métodos de integración. Luego se introducen los temas: Integral definida, integrales impropias y sus aplicaciones.</p>
+                <div class="caja-dato">
+                    <div class="titulo-dato">DATO CURIOSO <i class="fas fa-lightbulb icono-bombilla"></i></div>
+                    <p class="parrafo" style="margin-bottom: 0;">Un dato curioso del cálculo integral es que la integral definida no depende del camino que sigas para calcularla, sino solo del área final, gracias a sus propiedades. Por ejemplo, aunque dividas una región en partes diferentes o cambies el orden de suma usando la propiedad de aditividad, el resultado siempre será el mismo. Esto hizo posible que científicos como Newton y Leibniz usaran el cálculo integral para describir fenómenos físicos reales, como el movimiento y la gravedad, aun sin conocer todas las formas geométricas exactas de las áreas que estaban calculando.</p>
+                </div>
+            </div>
+            <div class="col-video">
+                <div class="marco-gradiente">
+                    <div class="video-container">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/E3ECQskKyrU" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <i class="far fa-hand-point-up icono-mano"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="propiedades">
+        <div class="nav-top">
+            <a href="#portada" class="nav-link">INICIO</a>
+            <a href="#seccion-indefinidas" class="nav-link">UNIDADES</a>
+        </div>
+        <div class="titulo-cursiva">Ejemplos</div>
+        <div class="contenedor-propiedades contenedor-columnas"> 
+            <div class="col-prop col-prop-izq">
+                <h2 class="titulo-bloque">FACTOR CONSTANTE</h2>
+                <p class="texto-desc">La integral de una suma o resta de expresiones diferenciales es igual a la suma o resta de las integrales de cada una de ellas.</p>
+                <div class="formula">$$ \int (f(x) + g(x)) dx = \int f(x) dx + \int g(x) dx $$</div>
+                <div class="formula">Ejemplo:<br>$$ \int (x^2 + 3x) dx = \int x^2 dx + \int 3x dx = x^3/3 + 3x^2/2 + C $$</div>
+                <h2 class="titulo-bloque">PROPIEDAD:</h2>
+                <p class="texto-desc">Un factor constante que multiplica a la variable independiente puede escribirse fuera de la integral.</p>
+                <div class="formula">$$ \int k \cdot f(x) dx = k \int f(x) dx $$</div>
+                <div class="formula">Ejemplo:<br>$$ \int 5x^2 dx = 5 \int x^2 dx = 5(x^3/3) + C $$</div>
+            </div>
+            <div class="divisor-punteado"></div>
+            <div class="col-prop col-prop-der">
+                <h2 class="titulo-bloque">INTEGRAL DE LA DIFERENCIAL</h2>
+                <p class="texto-desc">La integral de la diferencial de la variable independiente es igual a la misma variable.</p>
+                <div class="formula">$$ \int dx = x + C $$</div>
+                <div class="formula">Ejemplo:<br>$$ \int 1 dx = x + C $$</div>
+                <h2 class="titulo-bloque">INTEGRAL DE UNA POTENCIA DE X</h2>
+                <p class="texto-desc">Al integrar una potencia de x, se suma 1 al exponente y se divide por el nuevo exponente, agregando la constante de integración C.</p>
+                <div class="formula">$$ \int x^n dx = \frac{x^{n+1}}{n+1} + C $$</div>
+                <div class="formula">Ejemplo:<br>$$ \int x^4 dx = x^5/5 + C $$</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="seccion-indefinidas">
+        <div class="nav-top">
+            <a href="#portada" class="nav-link">INICIO</a>
+            <a href="#seccion-temario-gris" class="nav-link">UNIDADES</a>
+            <a href="#seccion-ejemplos-basicos" class="nav-link">NEXT</a>
+        </div>
+        <div class="contenedor-intro">
+            <div class="col-texto">
+                <h1 class="titulo-condensado">INTEGRALES INDEFINIDAS</h1>
+                <p class="parrafo">Las integrales indefinidas, también llamadas antiderivadas, son el proceso inverso de la derivación. Representan el conjunto de todas las funciones cuya derivada es la función que se está integrando.</p>
+                <div class="caja-dato">
+                    <div class="titulo-dato" style="font-family:'Bodoni Moda'">DATO CURIOSO <i class="fas fa-lightbulb icono-bombilla"></i></div>
+                    <p class="parrafo" style="margin-bottom: 0; font-size: 0.95rem;">Un dato curioso de las integrales definidas es que la constante de integración desaparece por completo. Esto ocurre porque la integral definida calcula un valor numérico exacto (como un área o una cantidad acumulada) entre dos límites. Aunque al integrar aparezca la constante C, al evaluar en el límite superior y restar el inferior, esa constante se cancela. <br><br> Gracias a esto, las integrales definidas permiten obtener resultados únicos y precisos, lo que las hace fundamentales para calcular áreas, volúmenes y trabajo en física.</p>
+                </div>
+            </div>
+            <div class="col-video">
+                <div class="marco-gradiente-tricolor">
+                    <div class="video-container" style="background-color:white;">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/_WvRtsPddXc" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <i class="far fa-hand-point-up icono-mano-pulsar"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="seccion-ejemplos-basicos">
+        <div class="nav-top">
+            <a href="#portada" class="nav-link">INICIO</a>
+            <a href="#seccion-temario-gris" class="nav-link">UNIDADES</a>
+            <a href="#seccion-sustitucion" class="nav-link">NEXT</a>
+        </div>
+        <div class="titulo-cursiva-ejemplos">Ejemplos</div>
+        <div class="contenedor-columnas-ejemplos">
+            <div class="columna-ej col-izq">
+                <h2 class="titulo-bloque-azul">LA NOTACIÓN<br>TÍPICA ES:</h2>
+                <div class="formula-bloque">$$ \int f(x) dx = F(x) + C $$</div>
+                <p class="texto-normal">Donde:<br>f(x) es la función a integrar<br>F(x) es la antiderivada de f(x)<br>C es la constante de integración</p>
+                <h2 class="titulo-bloque-azul">EJEMPLO 1: INTEGRAL CON<br>EXPONENTE NEGATIVO</h2>
+                <div class="formula-bloque">$$ \int x^{-3} dx $$</div>
+                <p class="texto-normal">Paso 1: Se sube la base con el exponente al numerador, cambiando el signo del exponente:<br>$ x^{-3} = 1 / x^3 $</p>
+                <p class="texto-normal">Paso 2: Se suma uno al exponente:<br>-3 + 1 = -2</p>
+            </div>
+            <div class="divisor-punteado-ejemplos"></div>
+            <div class="columna-ej col-der">
+                <p class="texto-normal" style="margin-top: 40px;">Paso 3: El signo negativo sube al numerador:</p>
+                <div class="formula-bloque">$$ \int x^{-3} dx = x^{-2} / (-2) + C $$</div>
+                <p class="texto-normal">Paso 4: Devolvemos la base y el exponente al denominador y cambiamos el signo del exponente:<br>= -1 / (2x²) + C</p>
+                <h2 class="titulo-bloque-azul">EJEMPLO 2: INTEGRAL DE 1/X</h2>
+                <p class="texto-normal">Para entender esta integral, debemos recordar que la derivada de una función nos permite conocer su integral.</p>
+                <p class="texto-normal">Sabemos que:<br>$$ d/dx [ \ln|x| ] = 1/x $$</p>
+                <p class="texto-normal">Entonces podemos afirmar que:<br>$$ \int 1/x dx = \ln|x| + C $$</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="seccion-sustitucion">
+        <div class="barra-superior-sust">
+            <div class="logo-area">
+                <i class="fas fa-certificate fa-spin" style="font-size: 1.5rem;"></i>
+                <span>INTEGRAL</span>
+            </div>
+            <div class="nav-top">
+                <a href="#portada" class="nav-link">INICIO</a>
+                <a href="#seccion-temario-gris" class="nav-link">UNIDADES</a>
+                <a href="#seccion-ejemplos-sustitucion" class="nav-link">NEXT</a>
+            </div>
+        </div>
+
+        <div class="contenedor-contenido-sust">
+            <div class="col-izq-sust">
+                <h1 class="titulo-elegante">
+                    CÁLCULO INTEGRAL — <span>INTEGRALES POR SUSTITUCIÓN</span>
+                </h1>
+                <p class="texto-parrafo-sust">
+                    Las integrales por sustitución consisten en realizar un cambio de variable para transformar una integral complicada en otra más sencilla de resolver. Este método se utiliza cuando la derivada de una parte de la función aparece multiplicando o dividiendo al resto de la expresión.
+                </p>
+                <p style="margin-bottom: 15px;">Pasos para resolver una integral por sustitución:</p>
+                <ul class="lista-pasos">
+                    <li>Elegir la expresión que se va a sustituir.</li>
+                    <li>Derivar dicha expresión.</li>
+                    <li>Sustituir todas las variables en la integral.</li>
+                    <li>Integrar la nueva expresión.</li>
+                    <li>Volver a la variable inicial.</li>
+                </ul>
+            </div>
+
+            <div class="col-der-sust">
+                <div class="marco-gradiente">
+                    <div class="video-container">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/me4h_Ye3o3Y" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="dato-curioso-container">
+                    <div class="titulo-dato-sust">
+                        DATO CURIOSO <i class="fas fa-lightbulb bombilla"></i>
+                    </div>
+                    <p class="texto-parrafo-sust">
+                        Un dato curioso de las integrales por sustitución es que este método es, en esencia, la regla de la cadena al revés. Cuando haces una sustitución <i>u</i>, en realidad estás deshaciendo una derivada compuesta. Por eso funciona exactamente cuando la derivada de una parte de la función aparece dentro de la integral.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="seccion-ejemplos-sustitucion">
+        <div class="nav-top">
+            <a href="#portada" class="nav-link">INICIO</a>
+            <a href="#seccion-temario-gris" class="nav-link">UNIDADES</a>
+            <a href="#seccion-partes" class="nav-link">NEXT</a>
+        </div>
+        <div class="titulo-cursiva">Ejemplos</div>
+        <div class="contenedor-columnas"> 
+            <div class="columna">
+                <h2 class="titulo-ejemplo">EJEMPLO 1</h2>
+                <div class="formula-grande">$$ \int \frac{2x}{x^2 + 1} dx $$</div>
+                <p class="texto-explicativo">Observamos que la derivada del denominador es igual a la expresión que aparece en el numerador, por lo tanto podemos aplicar sustitución.</p>
+                <div class="paso-texto">Paso 1: Elegimos la sustitución<br>$ u = x^2 + 1 $</div>
+                <div class="paso-texto">Paso 2: Derivamos<br>$ du = 2x \, dx $</div>
+                <div class="paso-texto">Paso 3: Sustituimos en la integral<br>$$ \int \frac{du}{u} $$</div>
+                <div class="paso-texto">Paso 4: Integramos<br>$ \ln|u| + C $</div>
+                <div class="paso-texto">Paso 5: Volvemos a la variable original<br>$ \ln|x^2 + 1| + C $</div>
+            </div>
+            <div class="divisor-central"></div>
+            <div class="columna">
+                <h2 class="titulo-ejemplo">EJEMPLO 2</h2>
+                <div class="formula-grande">$$ \int (3x^2)(x^3 + 4)^5 dx $$</div>
+                <p class="texto-explicativo">Vemos que la derivada de lo que está dentro del paréntesis es la expresión que se encuentra al lado, por lo tanto aplicamos sustitución.</p>
+                <div class="paso-texto">Paso 1: Elegimos la sustitución<br>$ u = x^3 + 4 $</div>
+                <div class="paso-texto">Paso 2: Derivamos<br>$ du = 3x^2 \, dx $</div>
+                <div class="paso-texto">Paso 3: Sustituimos en la integral<br>$$ \int u^5 \, du $$</div>
+                <div class="paso-texto">Paso 4: Realizamos la integral directa<br>$ \frac{u^6}{6} + C $</div>
+                <div class="paso-texto">Paso 5: Volvemos a la variable original<br>$ \frac{(x^3 + 4)^6}{6} + C $</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="seccion-partes">
+        <div class="barra-superior-partes">
+            <div class="logo-area">
+                <i class="fas fa-atom fa-spin"></i>
+            </div>
+            <div class="nav-top">
+                <a href="#portada" class="nav-link">INICIO</a>
+                <a href="#seccion-temario-gris" class="nav-link">UNIDADES</a>
+                <a href="#seccion-ejemplos-partes" class="nav-link">NEXT</a>
+            </div>
+        </div>
+
+        <div class="contenedor-contenido-partes">
+            <div class="col-izq-partes">
+                <div class="caja-titulo-gris">
+                    <h1 class="titulo-partes">
+                        CÁLCULO INTEGRAL –<br>INTEGRALES POR<br>PARTES
+                    </h1>
+                </div>
+                <p class="texto-parrafo-partes">
+                    Las integrales por partes son un método de integración que se utiliza cuando la integral contiene el producto de dos funciones y no puede resolverse fácilmente con métodos básicos. Este método se basa en la regla del producto de la derivación y permite transformar una integral complicada en otra más sencilla.
+                </p>
+            </div>
+
+            <div class="col-der-partes">
+                <div class="marco-video-partes">
+                    <div class="video-wrapper-partes">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/YuMWi3ARWE4" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="dato-curioso-container-partes">
+                    <div class="titulo-dato-partes">
+                        DATO CURIOSO <i class="fas fa-lightbulb bombilla-partes"></i>
+                    </div>
+                    <p class="texto-dato-partes">
+                        Un dato curioso de las integrales por partes es que este método puede hacerse en cadena, es decir, a veces necesitas aplicarlo varias veces seguidas hasta que la integral “se simplifica sola”. En algunos casos, después de repetir el proceso, vuelve a aparecer la integral original, lo que permite despejarla algebraicamente y resolverla sin calcular nuevas integrales. Esto hace que integrar no sea solo calcular, sino también resolver ecuaciones con integrales.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="seccion-ejemplos-partes">
+        <div class="nav-top">
+            <a href="#portada" class="nav-link">INICIO</a>
+            <a href="#seccion-temario-gris" class="nav-link">UNIDADES</a>
+            <a href="#seccion-definidas" class="nav-link">NEXT</a>
+        </div>
+        <div class="titulo-cursiva">Ejemplos</div>
+        <div class="contenedor-columnas"> 
+            <div class="columna">
+                <h2 class="titulo-ejemplo">EJEMPLO 1</h2>
+                <div class="formula-grande">$$ \int x \cos(x) dx $$</div>
+                <p class="texto-explicativo">Fórmula: $\int u dv = uv - \int v du$</p>
+                <div class="paso-texto">Paso 1: Elección de variables (ILATE)<br>$ u = x \Rightarrow du = dx $<br>$ dv = \cos(x)dx \Rightarrow v = \sin(x) $</div>
+                <div class="paso-texto">Paso 2: Sustituir en la fórmula<br>$$ = x \sin(x) - \int \sin(x) dx $$</div>
+                <div class="paso-texto">Paso 3: Resolver integral restante<br>$ = x \sin(x) - (-\cos(x)) + C $</div>
+                <div class="paso-texto">Resultado Final:<br>$ x \sin(x) + \cos(x) + C $</div>
+            </div>
+            <div class="divisor-central"></div>
+            <div class="columna">
+                <h2 class="titulo-ejemplo">EJEMPLO 2</h2>
+                <div class="formula-grande">$$ \int \ln(x) dx $$</div>
+                <p class="texto-explicativo">A veces hay que integrar por partes funciones que parecen simples pero no tienen integral directa.</p>
+                <div class="paso-texto">Paso 1: Elección de variables<br>$ u = \ln(x) \Rightarrow du = \frac{1}{x} dx $<br>$ dv = dx \Rightarrow v = x $</div>
+                <div class="paso-texto">Paso 2: Sustituir en la fórmula<br>$$ = x \ln(x) - \int x (\frac{1}{x}) dx $$</div>
+                <div class="paso-texto">Paso 3: Simplificar integral<br>$ = x \ln(x) - \int dx $</div>
+                <div class="paso-texto">Resultado Final:<br>$ x \ln(x) - x + C $</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="seccion-definidas">
+        <div class="barra-superior-def">
+            <div class="logo-area">
+                <i class="fas fa-atom fa-spin"></i>
+                <span>CALCULO INTEGRAL</span>
+            </div>
+            <div class="nav-top">
+                <a href="#portada" class="nav-link">INICIO</a>
+                <a href="#seccion-temario-gris" class="nav-link">UNIDADES</a>
+                <a href="#portada" class="nav-link">NEXT</a>
+            </div>
+        </div>
+
+        <div class="contenedor-contenido-def">
+            
+            <div class="col-izq-def">
+                
+                <div class="caja-titulo-definidas">
+                    <h1 class="titulo-grande">
+                        INTEGRALES<br>DEFINIDAS
+                    </h1>
+                    <div class="asterisco">*</div>
+                </div>
+
+                <div class="caja-texto-borde">
+                    <p class="texto-definicion">
+                        Las integrales definidas se utilizan para calcular el valor acumulado de una función en un intervalo específico.<br>
+                        Geométricamente, representan el área bajo la curva de una función entre dos puntos del eje <span class="formula-eje">x</span>.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="col-der-def">
+                
+                <div class="marco-video-gradiente">
+                    <div class="video-wrapper-def">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/K15rvmw2WwI" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="caja-dato-curioso">
+                    <div class="header-dato">
+                        <h2 class="titulo-serif-dato">DATO CURIOSO</h2>
+                        <i class="fas fa-lightbulb bombilla"></i>
+                    </div>
+                    <p class="texto-dato">
+                        Un dato curioso de las integrales definidas es que pueden dar un resultado negativo, aunque estén calculando “área”. Esto pasa cuando la función está por debajo del eje x en el intervalo. En realidad, la integral definida no mide solo área, sino área con signo: lo que está arriba del eje x cuenta positivo y lo que está abajo cuenta negativo.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
